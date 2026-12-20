@@ -38,7 +38,7 @@ export default function TeacherPage() {
   if (!ev || ev.ended_at) {
     return (
       <Shell>
-        <div className="rounded-2xl border border-line bg-card p-8 text-center">
+        <div className="surface rounded-2xl p-8 text-center">
           <p className="text-2xl font-medium">{t(ev ? (ev.type === "alarm" ? "event.alarm.ended" : "event.drill.ended") : "event.none")}</p>
           <p className="mt-2 text-ink-2">{t("event.none.hint")}</p>
         </div>
@@ -86,8 +86,8 @@ function ClassPicker({ state, onPick, serverNow }: { state: SchoolState; onPick:
             <button
               key={c.id}
               onClick={() => onPick(c.id)}
-              className={`flex h-28 flex-col items-start justify-between rounded-2xl border p-4 text-left transition-colors active:scale-[0.98] ${
-                done ? "border-safe bg-safe-bg" : "border-line bg-card hover:bg-raised"
+              className={`flex h-28 flex-col items-start justify-between rounded-2xl border p-4 text-left transition-[background-color,transform] active:scale-[0.98] ${
+                done ? "border-safe-line bg-safe-bg" : "surface hover:bg-raised"
               }`}
             >
               <span className="text-4xl font-medium leading-none">{c.name}</span>
@@ -104,10 +104,10 @@ function ClassPicker({ state, onPick, serverNow }: { state: SchoolState; onPick:
 }
 
 // Выбранная кнопка заливается цветом статуса, остальные нейтральные: ряд читается с одного взгляда
-const STATUS_STYLE: Record<Status, { on: string; bar: string }> = {
-  present: { on: "border-safe bg-safe text-white", bar: "border-l-safe" },
-  absent: { on: "border-ink-2 bg-ink-2 text-white", bar: "border-l-ink-2" },
-  missing: { on: "border-alarm bg-alarm text-white", bar: "border-l-alarm" },
+const STATUS_STYLE: Record<Status, { on: string }> = {
+  present: { on: "border-safe bg-safe text-page" },
+  absent: { on: "border-ink-2 bg-ink-2 text-page" },
+  missing: { on: "border-alarm bg-alarm text-white" },
 };
 const STATUS_LABEL: Record<Status, Key> = {
   present: "status.present",
@@ -216,10 +216,10 @@ function ClassView({
         <EventBanner event={event} serverNow={serverNow} />
 
         <div className="flex items-center justify-between gap-3">
-          <h1 className="text-4xl font-medium">{cls.name}</h1>
+          <h1 className="text-5xl font-medium">{cls.name}</h1>
           <button
             onClick={onChangeClass}
-            className="h-11 rounded-xl border border-line bg-card px-4 text-sm font-medium text-ink transition-colors hover:bg-raised active:bg-raised"
+            className="surface h-11 rounded-xl px-4 text-sm font-medium text-ink transition-colors hover:bg-raised active:bg-raised"
           >
             {t("teacher.changeClass")}
           </button>
@@ -234,14 +234,14 @@ function ClassView({
             placeholder={t("teacher.room.ph")}
             maxLength={40}
             enterKeyHint="done"
-            className="h-14 w-full rounded-xl border border-line bg-card px-4 text-xl outline-none focus:border-ink"
+            className="surface h-14 w-full rounded-xl px-4 text-xl outline-none placeholder:text-ink-3 focus:border-ink-2"
           />
         </label>
 
         {unmarked > 0 && !reported && (
           <button
             onClick={markAll}
-            className="h-14 w-full rounded-xl border border-safe bg-card px-4 text-base font-medium text-safe transition-colors hover:bg-safe-bg active:bg-safe-bg"
+            className="h-14 w-full rounded-xl border border-safe-line bg-safe-bg px-4 text-base font-medium text-safe transition-colors active:bg-safe/20"
           >
             {t("teacher.allPresent")}
           </button>
@@ -253,9 +253,9 @@ function ClassView({
             return (
               <li
                 key={s.id}
-                className={`rounded-2xl border border-l-4 border-line bg-card p-3 ${st ? STATUS_STYLE[st].bar : "border-l-transparent"}`}
+                className="surface rounded-[20px] p-3"
               >
-                <p className="mb-2 text-lg font-medium leading-6">{s.name}</p>
+                <p className="mb-3 px-1 pt-1 text-lg font-medium leading-6">{s.name}</p>
                 <div className="grid grid-cols-3 gap-2">
                   {(["present", "absent", "missing"] as const).map((k) => {
                     const Icon = STATUS_ICON[k];
@@ -264,8 +264,8 @@ function ClassView({
                         key={k}
                         onClick={() => mark(s.id, k)}
                         aria-pressed={st === k}
-                        className={`flex h-[72px] flex-col items-center justify-center gap-1 rounded-lg border px-1 text-center text-sm font-medium leading-4 transition-colors active:scale-[0.97] ${
-                          st === k ? STATUS_STYLE[k].on : "border-line bg-card text-ink-2 hover:bg-raised"
+                        className={`flex h-[72px] flex-col items-center justify-center gap-1 rounded-lg border px-1 text-center text-sm font-medium leading-4 transition-[background-color,color,transform] active:scale-[0.97] ${
+                          st === k ? STATUS_STYLE[k].on : "border-transparent bg-raised text-ink-2 hover:bg-raised-2"
                         }`}
                       >
                         <Icon />
@@ -281,14 +281,14 @@ function ClassView({
       </main>
 
       {/* нижняя панель у большого пальца */}
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-page/85 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl">
         <div className="mx-auto max-w-xl">
           {reported && reportedAt ? (
-            <div className="flex items-center gap-3 rounded-xl bg-safe px-4 py-3 text-white">
+            <div className="flex items-center gap-3 rounded-2xl bg-safe px-4 py-3 text-page">
               <CheckIcon size={28} />
               <div>
-                <p className="text-lg font-semibold leading-6">{t("teacher.reported", { time: formatClock(reportedAt) })}</p>
-                <p className="text-sm text-white/90">
+                <p className="text-lg font-medium leading-6">{t("teacher.reported", { time: formatClock(reportedAt) })}</p>
+                <p className="text-sm text-page/80">
                   {t("teacher.reportedIn", { dur: formatDuration(ms(reportedAt) - ms(event.started_at)) })}
                 </p>
               </div>
@@ -300,13 +300,13 @@ function ClassView({
                 <span className="flex gap-3 font-medium tabular-nums">
                   <span className="text-safe">{counts.present}</span>
                   <span className="text-ink-2">{counts.absent}</span>
-                  <span className="text-alarm">{counts.missing}</span>
+                  <span className="text-alarm-fg">{counts.missing}</span>
                 </span>
               </div>
               <button
                 onClick={() => (unmarked > 0 ? setConfirm(true) : doReport())}
                 disabled={reporting}
-                className="h-16 w-full rounded-xl bg-ink px-4 text-xl font-semibold text-white transition-colors active:bg-ink-2 disabled:opacity-60"
+                className="h-16 w-full rounded-xl bg-ink px-4 text-xl font-medium text-page transition-[background-color,transform] active:scale-[0.99] active:bg-ink-2 disabled:opacity-60"
               >
                 {t("teacher.report")}
               </button>
@@ -316,21 +316,21 @@ function ClassView({
       </div>
 
       {confirm && (
-        <div className="fixed inset-0 z-30 flex items-end bg-ink/50" onClick={() => setConfirm(false)}>
+        <div className="fixed inset-0 z-30 flex items-end bg-black/60 backdrop-blur-sm" onClick={() => setConfirm(false)}>
           <div
             role="dialog"
             aria-modal="true"
-            className="mx-auto w-full max-w-xl rounded-t-2xl bg-card p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+            className="mx-auto w-full max-w-xl rounded-t-3xl border border-line bg-card p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
             onClick={(e) => e.stopPropagation()}
           >
             <p className="text-2xl font-medium">{t("teacher.confirm.title", { n: unmarked })}</p>
             <p className="mt-1 text-ink-2">{t("teacher.confirm.text")}</p>
-            <button onClick={doReport} className="mt-5 h-16 w-full rounded-xl bg-alarm text-lg font-semibold text-white active:bg-alarm-deep">
+            <button onClick={doReport} className="mt-5 h-16 w-full rounded-xl bg-alarm text-lg font-medium text-white active:bg-alarm-deep">
               {t("teacher.confirm.yes")}
             </button>
             <button
               onClick={() => setConfirm(false)}
-              className="mt-2 h-14 w-full rounded-xl border border-line text-base font-medium text-ink active:bg-raised"
+              className="mt-2 h-14 w-full rounded-xl border border-line-2 text-base font-medium text-ink active:bg-raised"
             >
               {t("teacher.confirm.no")}
             </button>
@@ -339,7 +339,7 @@ function ClassView({
       )}
 
       {failed && (
-        <div role="alert" className="fixed inset-x-4 top-16 z-40 mx-auto max-w-xl rounded-xl bg-alarm-deep px-4 py-3 text-center font-medium text-white">
+        <div role="alert" className="fixed inset-x-4 top-16 z-40 mx-auto max-w-xl rounded-2xl bg-alarm-deep px-4 py-3 text-center font-medium text-white">
           {t("teacher.saveError")}
         </div>
       )}
