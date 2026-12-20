@@ -39,8 +39,8 @@ const ru = {
   "demo.reset.no": "Отмена",
   "demo.note": "Демо-версия без входа: роль выбирается на главной. В реальной версии роли защищены авторизацией.",
 
-  "event.alarm": "ТРЕВОГА",
-  "event.drill": "УЧЕНИЯ",
+  "event.alarm": "Тревога",
+  "event.drill": "Учения",
   "event.none": "Сейчас тревоги нет",
   "event.none.hint": "Когда начнётся тревога или учения, здесь появится список класса.",
   "event.alarm.ended": "Тревога завершена",
@@ -153,8 +153,8 @@ const kk: Dict = {
   "demo.reset.no": "Бас тарту",
   "demo.note": "Кірусіз демо-нұсқа: рөл басты бетте таңдалады. Нақты нұсқада рөлдер авторизациямен қорғалады.",
 
-  "event.alarm": "ДАБЫЛ",
-  "event.drill": "ЖАТТЫҒУ",
+  "event.alarm": "Дабыл",
+  "event.drill": "Жаттығу",
   "event.none": "Қазір дабыл жоқ",
   "event.none.hint": "Дабыл немесе жаттығу басталғанда, мұнда сынып тізімі пайда болады.",
   "event.alarm.ended": "Дабыл аяқталды",
@@ -265,8 +265,8 @@ const en: Dict = {
   "demo.reset.no": "Cancel",
   "demo.note": "Demo version without login: the role is picked on the home page. A real version needs role-based sign-in.",
 
-  "event.alarm": "ALARM",
-  "event.drill": "DRILL",
+  "event.alarm": "Alarm",
+  "event.drill": "Drill",
   "event.none": "No alarm right now",
   "event.none.hint": "The class list will appear here when an alarm or a drill starts.",
   "event.alarm.ended": "Alarm ended",

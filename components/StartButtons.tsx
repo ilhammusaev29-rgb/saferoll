@@ -29,20 +29,21 @@ export function StartButtons({ onStarted, disabled }: { onStarted: () => void | 
         <button
           disabled={busy || disabled}
           onClick={() => start("alarm")}
-          className="min-h-20 rounded-xl bg-red-700 px-5 text-2xl font-extrabold text-white transition-colors hover:bg-red-800 active:bg-red-900 disabled:opacity-50"
+          className="h-16 rounded-xl bg-alarm-deep px-5 text-xl font-semibold text-white transition-colors hover:bg-alarm active:scale-[0.98] disabled:opacity-50"
         >
           {t("start.alarm")}
         </button>
         <button
           disabled={busy || disabled}
           onClick={() => start("drill")}
-          className="min-h-20 rounded-xl bg-amber-400 px-5 text-2xl font-extrabold text-slate-900 transition-colors hover:bg-amber-300 active:bg-amber-500 disabled:opacity-50"
+          className="flex h-16 items-center justify-center gap-2.5 rounded-xl border border-ink/20 bg-card px-5 text-xl font-semibold text-ink transition-colors hover:bg-raised active:scale-[0.98] disabled:opacity-50"
         >
+          <span className="size-2.5 rounded-full bg-warn" />
           {t("start.drill")}
         </button>
       </div>
       {fail && (
-        <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-sm font-semibold text-red-800">
+        <p role="alert" className="mt-3 rounded-lg bg-alarm-bg p-3 text-sm font-medium text-alarm-deep">
           {fail === "config" ? t("err.config") : `${t("err.load")}: ${fail}`}
         </p>
       )}

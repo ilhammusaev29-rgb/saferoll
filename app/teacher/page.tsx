@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CheckIcon, MinusIcon, SearchIcon } from "@/components/icons";
 import { ErrorNotice, Loading } from "@/components/Notice";
 import { EventBanner } from "@/components/EventBanner";
 import { useT, type Key } from "@/lib/i18n";
@@ -37,9 +38,9 @@ export default function TeacherPage() {
   if (!ev || ev.ended_at) {
     return (
       <Shell>
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
-          <p className="text-2xl font-extrabold">{t(ev ? (ev.type === "alarm" ? "event.alarm.ended" : "event.drill.ended") : "event.none")}</p>
-          <p className="mt-2 text-slate-600">{t("event.none.hint")}</p>
+        <div className="rounded-2xl border border-line bg-card p-8 text-center">
+          <p className="text-2xl font-medium">{t(ev ? (ev.type === "alarm" ? "event.alarm.ended" : "event.drill.ended") : "event.none")}</p>
+          <p className="mt-2 text-ink-2">{t("event.none.hint")}</p>
         </div>
       </Shell>
     );
@@ -62,21 +63,21 @@ export default function TeacherPage() {
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
-  return <main className="mx-auto w-full max-w-xl flex-1 space-y-3 px-3 pb-8 pt-3">{children}</main>;
+  return <main className="mx-auto w-full max-w-xl flex-1 space-y-4 px-4 pb-8 pt-4">{children}</main>;
 }
 
 function ClassPicker({ state, onPick, serverNow }: { state: SchoolState; onPick: (id: string) => void; serverNow: () => number }) {
   const { t } = useT();
   const reportedClasses = new Set<string>();
+  const cks = new Map(state.checkins.map((k) => [k.student_id, k]));
   for (const c of state.classes) {
     const list = state.students.filter((s) => s.class_id === c.id);
-    const cks = new Map(state.checkins.map((k) => [k.student_id, k]));
     if (list.length && list.every((s) => cks.get(s.id)?.class_reported_at)) reportedClasses.add(c.id);
   }
   return (
     <>
       {state.event && <EventBanner event={state.event} serverNow={serverNow} />}
-      <h1 className="pt-2 text-3xl font-extrabold">{t("teacher.pickClass")}</h1>
+      <h1 className="pt-2 text-3xl font-medium">{t("teacher.pickClass")}</h1>
       <div className="grid grid-cols-2 gap-3">
         {state.classes.map((c) => {
           const n = state.students.filter((s) => s.class_id === c.id).length;
@@ -85,12 +86,13 @@ function ClassPicker({ state, onPick, serverNow }: { state: SchoolState; onPick:
             <button
               key={c.id}
               onClick={() => onPick(c.id)}
-              className={`flex min-h-28 flex-col items-start justify-between rounded-2xl border-2 p-4 text-left transition-colors active:scale-[0.98] ${
-                done ? "border-green-700 bg-green-50" : "border-slate-300 bg-white hover:border-slate-900"
+              className={`flex h-28 flex-col items-start justify-between rounded-2xl border p-4 text-left transition-colors active:scale-[0.98] ${
+                done ? "border-safe bg-safe-bg" : "border-line bg-card hover:bg-raised"
               }`}
             >
-              <span className="text-4xl font-extrabold">{c.name}</span>
-              <span className="text-sm font-semibold text-slate-600">
+              <span className="text-4xl font-medium leading-none">{c.name}</span>
+              <span className={`flex items-center gap-1.5 text-sm ${done ? "text-safe" : "text-ink-2"}`}>
+                {done && <CheckIcon size={16} />}
                 {done ? t("dash.class.reported") : t("teacher.students", { n })}
               </span>
             </button>
@@ -101,35 +103,18 @@ function ClassPicker({ state, onPick, serverNow }: { state: SchoolState; onPick:
   );
 }
 
-const STATUS_STYLE: Record<Status, { on: string; off: string; row: string }> = {
-  present: {
-    on: "border-green-700 bg-green-700 text-white",
-    off: "border-green-700/40 bg-white text-green-800",
-    row: "border-l-green-700",
-  },
-  absent: {
-    on: "border-slate-600 bg-slate-600 text-white",
-    off: "border-slate-300 bg-white text-slate-700",
-    row: "border-l-slate-500",
-  },
-  missing: {
-    on: "border-red-600 bg-red-600 text-white",
-    off: "border-red-300 bg-white text-red-700",
-    row: "border-l-red-600",
-  },
+// Выбранная кнопка заливается цветом статуса, остальные нейтральные: ряд читается с одного взгляда
+const STATUS_STYLE: Record<Status, { on: string; bar: string }> = {
+  present: { on: "border-safe bg-safe text-white", bar: "border-l-safe" },
+  absent: { on: "border-ink-2 bg-ink-2 text-white", bar: "border-l-ink-2" },
+  missing: { on: "border-alarm bg-alarm text-white", bar: "border-l-alarm" },
 };
 const STATUS_LABEL: Record<Status, Key> = {
   present: "status.present",
   absent: "status.absent",
   missing: "status.missing",
 };
-
-function StatusIcon({ status }: { status: Status }) {
-  const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 3, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
-  if (status === "present") return <svg {...common}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>;
-  if (status === "absent") return <svg {...common}><path d="M6 12h12" /></svg>;
-  return <svg {...common}><circle cx="11" cy="11" r="6" /><path d="M16 16l4 4" /></svg>;
-}
+const STATUS_ICON = { present: CheckIcon, absent: MinusIcon, missing: SearchIcon };
 
 function ClassView({
   state,
@@ -227,21 +212,21 @@ function ClassView({
 
   return (
     <>
-      <main className="mx-auto w-full max-w-xl flex-1 space-y-3 px-3 pb-44 pt-3">
+      <main className="mx-auto w-full max-w-xl flex-1 space-y-4 px-4 pb-44 pt-4">
         <EventBanner event={event} serverNow={serverNow} />
 
         <div className="flex items-center justify-between gap-3">
-          <h1 className="text-4xl font-extrabold">{cls.name}</h1>
+          <h1 className="text-4xl font-medium">{cls.name}</h1>
           <button
             onClick={onChangeClass}
-            className="min-h-11 rounded-xl border-2 border-slate-300 bg-white px-4 text-sm font-bold text-slate-700 active:bg-slate-100"
+            className="h-11 rounded-xl border border-line bg-card px-4 text-sm font-medium text-ink transition-colors hover:bg-raised active:bg-raised"
           >
             {t("teacher.changeClass")}
           </button>
         </div>
 
         <label className="block">
-          <span className="mb-1 block text-sm font-bold text-slate-700">{t("teacher.room")}</span>
+          <span className="mb-1 block text-sm text-ink-2">{t("teacher.room")}</span>
           <input
             value={room}
             onChange={(e) => onRoomChange(e.target.value)}
@@ -249,42 +234,45 @@ function ClassView({
             placeholder={t("teacher.room.ph")}
             maxLength={40}
             enterKeyHint="done"
-            className="h-14 w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-xl font-semibold outline-none focus:border-slate-900"
+            className="h-14 w-full rounded-xl border border-line bg-card px-4 text-xl outline-none focus:border-ink"
           />
         </label>
 
         {unmarked > 0 && !reported && (
           <button
             onClick={markAll}
-            className="min-h-14 w-full rounded-xl border-2 border-green-700 bg-white px-4 text-base font-bold text-green-800 active:bg-green-50"
+            className="h-14 w-full rounded-xl border border-safe bg-card px-4 text-base font-medium text-safe transition-colors hover:bg-safe-bg active:bg-safe-bg"
           >
             {t("teacher.allPresent")}
           </button>
         )}
 
-        <ul className="space-y-2.5">
+        <ul className="space-y-3">
           {students.map((s) => {
             const st = statusOf(s.id);
             return (
               <li
                 key={s.id}
-                className={`rounded-2xl border border-slate-200 border-l-8 bg-white p-3 ${st ? STATUS_STYLE[st].row : "border-l-slate-200"}`}
+                className={`rounded-2xl border border-l-4 border-line bg-card p-3 ${st ? STATUS_STYLE[st].bar : "border-l-transparent"}`}
               >
-                <p className="mb-2 text-lg font-bold leading-tight">{s.name}</p>
+                <p className="mb-2 text-lg font-medium leading-6">{s.name}</p>
                 <div className="grid grid-cols-3 gap-2">
-                  {(["present", "absent", "missing"] as const).map((k) => (
-                    <button
-                      key={k}
-                      onClick={() => mark(s.id, k)}
-                      aria-pressed={st === k}
-                      className={`flex min-h-[4.5rem] flex-col items-center justify-center gap-1 rounded-xl border-2 px-1 text-center text-sm font-bold leading-tight transition-colors active:scale-[0.97] ${
-                        st === k ? STATUS_STYLE[k].on : STATUS_STYLE[k].off
-                      }`}
-                    >
-                      <StatusIcon status={k} />
-                      {t(STATUS_LABEL[k])}
-                    </button>
-                  ))}
+                  {(["present", "absent", "missing"] as const).map((k) => {
+                    const Icon = STATUS_ICON[k];
+                    return (
+                      <button
+                        key={k}
+                        onClick={() => mark(s.id, k)}
+                        aria-pressed={st === k}
+                        className={`flex h-[72px] flex-col items-center justify-center gap-1 rounded-lg border px-1 text-center text-sm font-medium leading-4 transition-colors active:scale-[0.97] ${
+                          st === k ? STATUS_STYLE[k].on : "border-line bg-card text-ink-2 hover:bg-raised"
+                        }`}
+                      >
+                        <Icon />
+                        {t(STATUS_LABEL[k])}
+                      </button>
+                    );
+                  })}
                 </div>
               </li>
             );
@@ -293,29 +281,32 @@ function ClassView({
       </main>
 
       {/* нижняя панель у большого пальца */}
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-slate-300 bg-white px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(15,23,42,0.08)]">
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto max-w-xl">
           {reported && reportedAt ? (
-            <div className="rounded-xl bg-green-700 px-4 py-3 text-center text-white">
-              <p className="text-xl font-extrabold">{t("teacher.reported", { time: formatClock(reportedAt) })}</p>
-              <p className="text-sm font-semibold opacity-90">
-                {t("teacher.reportedIn", { dur: formatDuration(ms(reportedAt) - ms(event.started_at)) })}
-              </p>
+            <div className="flex items-center gap-3 rounded-xl bg-safe px-4 py-3 text-white">
+              <CheckIcon size={28} />
+              <div>
+                <p className="text-lg font-semibold leading-6">{t("teacher.reported", { time: formatClock(reportedAt) })}</p>
+                <p className="text-sm text-white/90">
+                  {t("teacher.reportedIn", { dur: formatDuration(ms(reportedAt) - ms(event.started_at)) })}
+                </p>
+              </div>
             </div>
           ) : (
             <>
-              <div className="mb-2 flex items-center justify-between text-sm font-bold">
-                <span>{t("teacher.progress", { done, total: students.length })}</span>
-                <span className="flex gap-3 tabular-nums">
-                  <span className="text-green-700">{counts.present}</span>
-                  <span className="text-slate-500">{counts.absent}</span>
-                  <span className="text-red-600">{counts.missing}</span>
+              <div className="mb-2 flex items-center justify-between text-sm">
+                <span className="text-ink-2">{t("teacher.progress", { done, total: students.length })}</span>
+                <span className="flex gap-3 font-medium tabular-nums">
+                  <span className="text-safe">{counts.present}</span>
+                  <span className="text-ink-2">{counts.absent}</span>
+                  <span className="text-alarm">{counts.missing}</span>
                 </span>
               </div>
               <button
                 onClick={() => (unmarked > 0 ? setConfirm(true) : doReport())}
                 disabled={reporting}
-                className="min-h-16 w-full rounded-xl bg-slate-900 px-4 text-xl font-extrabold text-white transition-colors active:bg-slate-700 disabled:opacity-60"
+                className="h-16 w-full rounded-xl bg-ink px-4 text-xl font-semibold text-white transition-colors active:bg-ink-2 disabled:opacity-60"
               >
                 {t("teacher.report")}
               </button>
@@ -325,21 +316,21 @@ function ClassView({
       </div>
 
       {confirm && (
-        <div className="fixed inset-0 z-30 flex items-end bg-slate-900/60" onClick={() => setConfirm(false)}>
+        <div className="fixed inset-0 z-30 flex items-end bg-ink/50" onClick={() => setConfirm(false)}>
           <div
             role="dialog"
             aria-modal="true"
-            className="mx-auto w-full max-w-xl rounded-t-3xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+            className="mx-auto w-full max-w-xl rounded-t-2xl bg-card p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
             onClick={(e) => e.stopPropagation()}
           >
-            <p className="text-2xl font-extrabold">{t("teacher.confirm.title", { n: unmarked })}</p>
-            <p className="mt-1 text-slate-700">{t("teacher.confirm.text")}</p>
-            <button onClick={doReport} className="mt-4 min-h-16 w-full rounded-xl bg-red-600 text-lg font-extrabold text-white active:bg-red-700">
+            <p className="text-2xl font-medium">{t("teacher.confirm.title", { n: unmarked })}</p>
+            <p className="mt-1 text-ink-2">{t("teacher.confirm.text")}</p>
+            <button onClick={doReport} className="mt-5 h-16 w-full rounded-xl bg-alarm text-lg font-semibold text-white active:bg-alarm-deep">
               {t("teacher.confirm.yes")}
             </button>
             <button
               onClick={() => setConfirm(false)}
-              className="mt-2 min-h-14 w-full rounded-xl border-2 border-slate-300 text-base font-bold text-slate-800 active:bg-slate-100"
+              className="mt-2 h-14 w-full rounded-xl border border-line text-base font-medium text-ink active:bg-raised"
             >
               {t("teacher.confirm.no")}
             </button>
@@ -348,7 +339,7 @@ function ClassView({
       )}
 
       {failed && (
-        <div role="alert" className="fixed inset-x-3 top-16 z-40 mx-auto max-w-xl rounded-xl bg-red-700 px-4 py-3 text-center font-bold text-white shadow-lg">
+        <div role="alert" className="fixed inset-x-4 top-16 z-40 mx-auto max-w-xl rounded-xl bg-alarm-deep px-4 py-3 text-center font-medium text-white">
           {t("teacher.saveError")}
         </div>
       )}
