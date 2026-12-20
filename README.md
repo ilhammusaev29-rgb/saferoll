@@ -6,7 +6,29 @@ Built for **Cosmo Hacks 2026**, track *Tech for Student & Community Life*.
 
 **Live demo:** https://saferoll.vercel.app
 
+<p align="center">
+  <img src="docs/screenshots/2-principal-dashboard.png" alt="Principal's live dashboard during an alarm" width="760">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/3-teacher-phone.png" alt="Teacher's phone screen" width="190">
+  <img src="docs/screenshots/4-parent-looking.png" alt="Parent view: child not found yet" width="190">
+  <img src="docs/screenshots/5-parent-found.png" alt="Parent view: child evacuated" width="190">
+</p>
+
 Teachers check students in at the assembly point from their phones, the principal sees the whole school on one live screen, and parents see the status of their own child. In a drill, SafeRoll also produces a timing report for every class.
+
+## Try it in 2 minutes
+
+No sign-up. All three roles work from the same link, so you can use two browser tabs (or a laptop and a phone).
+
+1. Open https://saferoll.vercel.app and press **Start drill**. The timer starts on the server.
+2. In a second tab open `/teacher`, pick class **10Б**, enter a room, tap **Here** for a few students and **Not found** for one, then press **Class reported**.
+3. Back on `/dashboard`: the class tile, the numbers and the red **Not found** list (name, class, room) change without a reload.
+4. Open `/parent` and enter the demo code `S6FX69` (student of 9А). Mark that student on the teacher screen and watch the parent screen change on its own.
+5. Press **End drill** to see the report: time per class, slowest classes, total evacuation time. Switch the language (ҚАЗ / РУС / ENG) at any time.
+
+The demo database is shared, so someone else may be testing at the same time. **Reset demo** (home page or dashboard) brings it back to a clean state.
 
 ## The problem
 
@@ -72,6 +94,17 @@ To regenerate the seed: `node supabase/gen-seed.mjs`.
 2. Import it in [vercel.com/new](https://vercel.com/new).
 3. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` under Environment Variables.
 4. Deploy.
+
+## Cosmo Hacks 2026: build period and AI use
+
+**Built during the event.** The repository was created and all code was written after the Cosmo Hacks build period opened (first commit on December 20, 2026, see the commit history). No code from earlier projects or earlier hackathons was reused.
+
+**AI use disclosure.**
+- The author came up with the idea and defined the scope: the three roles, the screens, the data and privacy rules, the languages and the demo scenario.
+- **Claude Code** (Anthropic's AI coding agent) wrote the application code, the SQL schema and seed generator, the interface design and the README under the author's direction. It also deployed the demo (Supabase and Vercel) and produced the demo-video tooling.
+- The demo video voice-over is generated locally with the open-source **Kokoro** text-to-speech model. The background music is synthesized by a script, with no third-party samples.
+
+**Theme fit: Tech for Student & Community Life.** SafeRoll serves students, teachers and parents in a school community in the one moment when the existing process (a paper list) fails them.
 
 ## Demo version limits
 
