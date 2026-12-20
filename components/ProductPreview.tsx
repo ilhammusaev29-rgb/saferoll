@@ -29,7 +29,7 @@ export function ProductPreview() {
         </span>
         <span className="text-2xl font-medium tabular-nums">02:41</span>
       </div>
-      <div className="grid grid-cols-3 gap-2 sm:gap-3">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
         {SAMPLE.map((c, i) => (
           <div key={c.cls.id} className={i > 3 ? "hidden sm:block" : undefined}>
             <ClassTile c={c} startedAt={START} />
