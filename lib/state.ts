@@ -56,7 +56,8 @@ function useLiveRpc<T extends { now: string }>(
       timer = setTimeout(() => void refresh(), 120);
     };
 
-    let ch = sb.channel(channelName);
+    // уникальное имя канала на каждый запуск эффекта: иначе в React Strict Mode старый канал ещё закрывается
+    let ch = sb.channel(`${channelName}-${Math.random().toString(36).slice(2, 8)}`);
     for (const table of tables) {
       ch = ch.on("postgres_changes", { event: "*", schema: "public", table }, soon);
     }
