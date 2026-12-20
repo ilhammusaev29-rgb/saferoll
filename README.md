@@ -4,6 +4,8 @@
 
 Built for **Cosmo Hacks 2026**, track *Tech for Student & Community Life*.
 
+**Live demo:** https://saferoll.vercel.app
+
 Teachers check students in at the assembly point from their phones, the principal sees the whole school on one live screen, and parents see the status of their own child. In a drill, SafeRoll also produces a timing report for every class.
 
 ## The problem
