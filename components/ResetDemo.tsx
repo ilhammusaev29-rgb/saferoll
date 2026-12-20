@@ -25,7 +25,7 @@ export function ResetDemo({ onDone }: { onDone: () => void | Promise<void> }) {
     return (
       <button
         onClick={() => setConfirm(true)}
-        className="min-h-11 shrink-0 rounded-lg border border-slate-400 bg-white px-4 font-bold text-slate-800 hover:bg-slate-100"
+        className="h-11 shrink-0 rounded-lg border border-line bg-card px-4 text-sm font-medium text-ink transition-colors hover:bg-raised"
       >
         {t("demo.reset")}
       </button>
@@ -33,11 +33,11 @@ export function ResetDemo({ onDone }: { onDone: () => void | Promise<void> }) {
   }
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="font-semibold text-slate-800">{t("demo.reset.confirm")}</span>
-      <button onClick={reset} disabled={busy} className="min-h-11 rounded-lg bg-red-700 px-4 font-bold text-white disabled:opacity-60">
+      <span className="text-sm text-ink">{t("demo.reset.confirm")}</span>
+      <button onClick={reset} disabled={busy} className="h-11 rounded-lg bg-alarm-deep px-4 text-sm font-medium text-white disabled:opacity-60">
         {t("demo.reset.yes")}
       </button>
-      <button onClick={() => setConfirm(false)} className="min-h-11 rounded-lg border border-slate-400 px-4 font-bold text-slate-800">
+      <button onClick={() => setConfirm(false)} className="h-11 rounded-lg border border-line bg-card px-4 text-sm font-medium text-ink">
         {t("demo.reset.no")}
       </button>
     </div>
