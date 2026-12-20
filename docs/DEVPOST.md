@@ -36,7 +36,7 @@ The dashboard updates through Realtime with a polling fallback every three secon
 ## Challenges
 
 - Making the teacher screen fast enough for a stressful moment: one hand, large targets, and a rule that unchecked students become **Not found** when a class reports, so nobody is silently skipped.
-- Keeping children's data private while the dashboard is public-read for Realtime. The answer was to expose only check-ins and move names and codes behind SQL functions.
+- Keeping children's data private while the dashboard is public-read for Realtime. The answer was to expose only check-ins to the public key and move names and codes behind SQL functions. In this no-login demo the student list (fictional names, never parent codes) is still readable through `get_state()`; real sign-in per role is the first roadmap item.
 - Testing realtime behaviour without a live database at first: we validated the SQL in an in-process Postgres before connecting Supabase.
 
 ## Accomplishments

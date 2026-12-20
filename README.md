@@ -108,7 +108,7 @@ To regenerate the seed: `node supabase/gen-seed.mjs`.
 
 ## Demo version limits
 
-This is a hackathon demo. There is **no login**: the role is chosen on the home page, and anyone with the link can start an alarm or open any screen. A real deployment needs sign-in for each role (teachers limited to their own class, principal and administrators with full access, parents tied to their child's code through a verified phone number or school account), plus audit logging for every change.
+This is a hackathon demo. There is **no login**: the role is chosen on the home page, and anyone with the link can start an alarm, open any screen and read the list of (fictional) student names. Parent codes are never returned in bulk. A real deployment needs sign-in for each role (teachers limited to their own class, principal and administrators with full access, parents tied to their child's code through a verified phone number or school account), plus audit logging for every change.
 
 ## Roadmap
 
