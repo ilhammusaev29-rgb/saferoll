@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Onest } from "next/font/google";
 import "./globals.css";
 import { LangProvider } from "@/lib/i18n";
 import { Header } from "@/components/Header";
 
-const inter = Inter({
+const onest = Onest({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
-  variable: "--font-inter",
+  variable: "--font-onest",
   display: "swap",
 });
 
@@ -18,12 +18,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#171717",
+  themeColor: "#09090b",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`${inter.variable} h-full antialiased`}>
+    <html lang="ru" className={`${onest.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <LangProvider>
           <Header />

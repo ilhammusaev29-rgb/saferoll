@@ -5,35 +5,39 @@ import type { ClassStat } from "@/lib/stats";
 import { formatDuration, ms } from "@/lib/time";
 import { CheckIcon } from "./icons";
 
-// Плитка класса: серая — ждём, зелёная — отчитался, красная — есть ненайденные.
+// Плитка класса: нейтральная — ждём, зелёная — отчитался, красная — есть ненайденные.
 export function ClassTile({ c, startedAt }: { c: ClassStat; startedAt: string }) {
   const { t } = useT();
-  const style = {
-    waiting: "border border-line bg-card text-ink",
-    reported: "border border-safe bg-safe text-white",
-    missing: "border border-alarm bg-alarm text-white",
+  const tone = {
+    waiting: { box: "surface", label: "text-ink-2" },
+    reported: { box: "border border-safe-line bg-safe-bg", label: "text-safe" },
+    missing: { box: "border border-alarm-line bg-alarm-bg", label: "text-alarm-fg" },
   }[c.status];
   const label = ({ waiting: "dash.class.waiting", reported: "dash.class.reported", missing: "dash.class.missing" } as const)[c.status];
   const marked = c.total - c.unmarked;
   return (
-    <div className={`flex min-h-36 flex-col justify-between rounded-2xl p-4 transition-colors duration-300 ${style}`}>
+    <div className={`flex min-h-36 flex-col justify-between rounded-2xl p-4 transition-colors duration-300 ${tone.box}`}>
       <div className="flex items-start justify-between gap-2">
         <span className="text-4xl font-medium leading-none">{c.cls.name}</span>
         {c.status === "reported" ? (
-          <CheckIcon size={24} />
+          <span className="flex size-7 items-center justify-center rounded-lg bg-safe text-page">
+            <CheckIcon size={16} />
+          </span>
         ) : (
-          <span className={`text-base tabular-nums ${c.status === "waiting" ? "text-ink-3" : "text-white/90"}`}>
+          <span className="mt-1 text-base tabular-nums text-ink-3">
             {marked}/{c.total}
           </span>
         )}
       </div>
-      <div className="space-y-0.5">
-        <p className="text-base font-semibold leading-5">{t(label)}</p>
+      <div className="space-y-1">
+        <p className={`flex items-center gap-2 text-base font-medium leading-5 ${tone.label}`}>
+          {t(label)}
+        </p>
         {c.reportedAt && (
-          <p className="text-sm tabular-nums text-white/90">{t("dash.reportedAfter", { dur: formatDuration(ms(c.reportedAt) - ms(startedAt)) })}</p>
+          <p className="text-sm tabular-nums text-ink-2">{t("dash.reportedAfter", { dur: formatDuration(ms(c.reportedAt) - ms(startedAt)) })}</p>
         )}
         {c.status === "missing" && (
-          <p className="text-sm text-white/90">
+          <p className="text-sm text-ink-2">
             {t("dash.missing")}: {c.missing}
           </p>
         )}

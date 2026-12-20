@@ -21,13 +21,13 @@ const SAMPLE: ClassStat[] = [
 export function ProductPreview() {
   const { t } = useT();
   return (
-    <div aria-hidden="true" className="select-none rounded-2xl border border-line bg-raised p-3 sm:p-4">
-      <div className="mb-3 flex h-10 items-center justify-between px-1">
-        <span className="flex items-center gap-2 font-medium">
+    <div aria-hidden="true" className="select-none rounded-[28px] border border-line bg-raised p-3 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)]">
+      <div className="mb-3 flex h-12 items-center justify-between px-2">
+        <span className="flex items-center gap-2.5 font-medium">
           <span className="size-2.5 rounded-full bg-warn" />
           {t("event.drill")}
         </span>
-        <span className="text-xl font-medium tabular-nums">02:41</span>
+        <span className="text-2xl font-medium tabular-nums">02:41</span>
       </div>
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {SAMPLE.map((c, i) => (
@@ -36,12 +36,12 @@ export function ProductPreview() {
           </div>
         ))}
       </div>
-      <div className="mt-2 rounded-xl border border-alarm bg-alarm-bg px-4 py-3 sm:mt-3">
-        <p className="font-semibold leading-6">Нургалиев Арман</p>
-        <p className="mt-0.5 flex items-center gap-3 text-sm text-ink-2">
-          <span className="rounded bg-alarm px-2 py-0.5 font-medium text-white">10А</span>
-          {t("dash.col.room")}: 214
-        </p>
+      <div className="mt-2 flex items-center justify-between rounded-2xl border border-alarm-line bg-alarm-bg px-4 py-3 sm:mt-3">
+        <div>
+          <p className="font-medium leading-6">Нургалиев Арман</p>
+          <p className="text-sm text-ink-2">{t("dash.col.room")}: 214</p>
+        </div>
+        <span className="rounded-lg bg-alarm px-2.5 py-1 text-sm font-medium text-white">10А</span>
       </div>
     </div>
   );
